@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://r2nfl7o8qr3w"]
+
+[ext_resource type="Script" uid="uid://cj1thtq2ldq6" path="res://control.gd" id="1_0fbet"]
+
+[sub_resource type="Theme" id="Theme_uchyk"]
+
+[node name="Node2D" type="Node2D" unique_id=706131661]
+script = ExtResource("1_0fbet")
+
+[node name="background1" type="ColorRect" parent="." unique_id=717472136]
+offset_right = 1153.0
+offset_bottom = 644.0
+color = Color(1, 0.40392157, 1, 1)
+
+[node name="swap button" type="Button" parent="." unique_id=1330112127]
+offset_left = 738.0
+offset_top = 319.0
+offset_right = 953.0
+offset_bottom = 374.0
+theme = SubResource("Theme_uchyk")
+text = " dress me up!!"
+
+[connection signal="pressed" from="swap button" to="." method="_on_swap_button_pressed"]
