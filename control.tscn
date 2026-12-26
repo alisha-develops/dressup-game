@@ -1,23 +1,125 @@
 [gd_scene format=3 uid="uid://r2nfl7o8qr3w"]
 
 [ext_resource type="Script" uid="uid://cj1thtq2ldq6" path="res://control.gd" id="1_0fbet"]
+[ext_resource type="Texture2D" uid="uid://cw2h0lut7803q" path="res://bedroom.jpg" id="2_62e2m"]
+[ext_resource type="Texture2D" uid="uid://c8olo3d8ptdxj" path="res://assets/sprites/1st.png" id="4_ee4bf"]
+[ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/thought.png" id="6_fj5cn"]
+[ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="7_iy58a"]
 
-[sub_resource type="Theme" id="Theme_uchyk"]
+[sub_resource type="Animation" id="Animation_kbped"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(566, -5)]
+}
+
+[sub_resource type="Animation" id="Animation_fj5cn"]
+resource_name = "float"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(566, -5), Vector2(566, -15), Vector2(566, -5)]
+}
+
+[sub_resource type="Animation" id="Animation_iy58a"]
+resource_name = "pop-in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6a6wx"]
+_data = {
+&"RESET": SubResource("Animation_kbped"),
+&"float": SubResource("Animation_fj5cn"),
+&"pop-in": SubResource("Animation_iy58a")
+}
 
 [node name="Node2D" type="Node2D" unique_id=706131661]
 script = ExtResource("1_0fbet")
 
-[node name="background1" type="ColorRect" parent="." unique_id=717472136]
-offset_right = 1153.0
-offset_bottom = 644.0
-color = Color(1, 0.40392157, 1, 1)
+[node name="background1" type="TextureRect" parent="." unique_id=1159217644]
+offset_top = -3.0
+offset_right = 1157.0
+offset_bottom = 649.0
+texture = ExtResource("2_62e2m")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="swap button" type="Button" parent="." unique_id=1330112127]
-offset_left = 738.0
-offset_top = 319.0
-offset_right = 953.0
-offset_bottom = 374.0
-theme = SubResource("Theme_uchyk")
+offset_left = 750.0
+offset_top = 276.0
+offset_right = 965.0
+offset_bottom = 331.0
 text = " dress me up!!"
+
+[node name="1St" type="Sprite2D" parent="." unique_id=1483293029]
+position = Vector2(419, 287)
+texture = ExtResource("4_ee4bf")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1005055684]
+offset_left = 566.0
+offset_top = -5.0
+offset_right = 916.0
+offset_bottom = 255.0
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(0, 260)
+texture = ExtResource("6_fj5cn")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1933327258]
+layout_mode = 0
+offset_left = -16.0
+offset_top = 59.0
+offset_right = 211.0
+offset_bottom = 149.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
+theme_override_fonts/font = ExtResource("7_iy58a")
+theme_override_font_sizes/font_size = 20
+text = "i need to go to the 
+mall today.."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="TextureRect" unique_id=1476065827]
+libraries/ = SubResource("AnimationLibrary_6a6wx")
 
 [connection signal="pressed" from="swap button" to="." method="_on_swap_button_pressed"]

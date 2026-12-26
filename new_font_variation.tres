@@ -1,0 +1,6 @@
+[gd_resource type="FontVariation" format=3 uid="uid://dc7uhbr36wh0a"]
+
+[ext_resource type="FontFile" uid="uid://drrudki7mtsgq" path="res://assets/fonts/LibreCaslonDisplay-Regular.ttf" id="1_ej4o4"]
+
+[resource]
+base_font = ExtResource("1_ej4o4")

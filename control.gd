@@ -1,19 +1,16 @@
 extends Node2D
 
 @onready var background = $background1
+@onready var character = $"1St"
 
-var colors = [
-	Color.MAGENTA,
-	Color.SKY_BLUE,
-	Color.LIGHT_GREEN,
-	Color.ORANGE
-]
+@onready var bubble = $TextureRect
 
 var current_index = 0
+var notes = ["i need to go to\nthe mall today..", "first i have to get\nready tho :3", "okay fine, let's check\nmy cupboard!"]
 
 func _ready():
-	background.color = colors[current_index]
-
-func _on_swap_button_pressed():
-	current_index = (current_index + 1) % colors.size()
-	background.color = colors[current_index]
+	$TextureRect/Label.custom_minimum_size.x = 180
+	$TextureRect/Label.size.x = 180
+	$TextureRect/AnimationPlayer.play("pop-in")
+	await $TextureRect/AnimationPlayer.animation_finished
+	$TextureRect/AnimationPlayer.play("float")
