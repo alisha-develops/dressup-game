@@ -5,7 +5,7 @@ extends Node2D
 @onready var bubble = $TextureRect
 
 var current_index = 0
-var notes = ["i need to go to\nthe mall today..", "first i have to get\nready tho :3", "okay fine, let's check\nmy cupboard!"]
+var notes = ["i need to go to the mall today..", "first i have to get ready tho :3", "okay fine, let's check my cupboard!"]
 var expressions = [
 	preload("res://assets/sprites/1st.png"),
 	preload("res://assets/sprites/2nd.png"),
@@ -15,8 +15,6 @@ var expressions = [
 func _ready():
 	$TextureRect/Label.text = notes[current_index]
 	character.texture = expressions[current_index]
-	$TextureRect/Label.custom_minimum_size.x = 180
-	$TextureRect/Label.size.x = 180
 	$TextureRect/AnimationPlayer.play("pop-in")
 	$TextureRect/AnimationPlayer.queue("float")
 
