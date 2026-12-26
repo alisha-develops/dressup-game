@@ -106,10 +106,10 @@ expand_mode = 1
 
 [node name="Label" type="Label" parent="TextureRect" unique_id=1933327258]
 layout_mode = 0
-offset_left = -16.0
-offset_top = 59.0
-offset_right = 211.0
-offset_bottom = 149.0
+offset_left = 102.0
+offset_top = 102.0
+offset_right = 242.0
+offset_bottom = 157.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
 theme_override_fonts/font = ExtResource("7_iy58a")
@@ -123,3 +123,4 @@ vertical_alignment = 1
 libraries/ = SubResource("AnimationLibrary_6a6wx")
 
 [connection signal="pressed" from="swap button" to="." method="_on_swap_button_pressed"]
+[connection signal="gui_input" from="TextureRect" to="." method="_on_texture_rect_gui_input"]
