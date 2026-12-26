@@ -1,31 +1,77 @@
 extends Node2D
 
-@onready var background = $background1
-@onready var character = $"1St"
-@onready var bubble = $TextureRect
+@onready var intro = $intro
+@onready var backgrounds = $intro/background1
+@onready var characters = $"intro/1St"
+@onready var thought = $intro/thought
+@onready var thought_label = $intro/thought/Label
+@onready var thought_animation = $intro/thought/AnimationPlayer
+@onready var move_curtains = $curtains/AnimationPlayer
+
+@onready var cupboard_layer = $cupboardlayer
+@onready var closed_drawer = $"cupboardlayer/cupboard/closed-drawer"
+@onready var opened_drawer = $"cupboardlayer/cupboard/opened-drawer"
+@onready var drawer_items = $"cupboardlayer/cupboard/drawer-items"
+@onready var hanging_clothes = $"cupboardlayer/cupboard/hanging-clothes"
 
 var current_index = 0
 var notes = ["i need to go to the mall today..", "first i have to get ready tho :3", "okay fine, let's check my cupboard!"]
-var expressions = [
-	preload("res://assets/sprites/1st.png"),
-	preload("res://assets/sprites/2nd.png"),
-	preload("res://assets/sprites/3rd.png")
-]
+var expressions = [ preload("res://assets/sprites/1st.png"), preload("res://assets/sprites/2nd.png"), preload("res://assets/sprites/3rd.png")]
+
+var glow_color = Color(1.3, 1.3, 1.3)
+var default_color = Color(1.0, 1.0, 1.0)
 
 func _ready():
-	$TextureRect/Label.text = notes[current_index]
-	character.texture = expressions[current_index]
-	$TextureRect/AnimationPlayer.play("pop-in")
-	$TextureRect/AnimationPlayer.queue("float")
+	intro.visible = true
+	cupboard_layer.visible = false
+	opened_drawer.visible = false
+	drawer_items.visible = false
+	
+	thought_label.text = notes[current_index]
+	characters.texture = expressions[current_index]
+	thought_animation.play("pop-in")
+	thought_animation.queue("float")
+	
+	var glowy_things = [closed_drawer] + drawer_items.get_children() + hanging_clothes.get_children()
+	
+	for item in glowy_things:
+		item.mouse_entered.connect(_glow_on.bind(item))
+		item.mouse_exited.connect(_glow_off.bind(item))
 
 func _on_texture_rect_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		current_index += 1
 		if current_index >= notes.size():
-			current_index = 0
-		$TextureRect/Label.text = notes[current_index]
-		character.texture = expressions[current_index]
+			move_curtains.play("close")
+			await move_curtains.animation_finished
+			intro.visible = false
+			cupboard_layer.visible = true
+			move_curtains.play("open")
+			return
 
-		$TextureRect/AnimationPlayer.stop()
-		$TextureRect/AnimationPlayer.play("pop-in")
-		$TextureRect/AnimationPlayer.queue("float")
+		thought_label.text = notes[current_index]
+		characters.texture = expressions[current_index]
+
+		thought_animation.stop()
+		thought_animation.play("pop-in")
+		thought_animation.queue("float")
+
+func _glow_on(item) -> void:
+	item.modulate = glow_color
+
+func _glow_off(item) -> void:
+	item.modulate = default_color
+
+func _on_closeddrawer_mouse_entered() -> void:
+	closed_drawer.modulate = glow_color
+
+
+func _on_closeddrawer_mouse_exited() -> void:
+	closed_drawer.modulate = default_color
+
+
+func _on_closeddrawer_pressed() -> void:
+	closed_drawer.visible = false
+	opened_drawer.visible = true
+	drawer_items.visible = true
+	

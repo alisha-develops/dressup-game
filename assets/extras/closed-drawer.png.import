@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dno4nepok2bqn"
-path="res://.godot/imported/thought.png-3f2c3af0185291094f06000df2e06f61.ctex"
+uid="uid://drinbr2akr27o"
+path="res://.godot/imported/closed-drawer.png-669dab6770142981901287a9863716c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/thought.png"
-dest_files=["res://.godot/imported/thought.png-3f2c3af0185291094f06000df2e06f61.ctex"]
+source_file="res://assets/extras/closed-drawer.png"
+dest_files=["res://.godot/imported/closed-drawer.png-669dab6770142981901287a9863716c6.ctex"]
 
 [params]
 

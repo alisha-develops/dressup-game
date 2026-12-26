@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cw2h0lut7803q"
-path="res://.godot/imported/bedroom.jpg-5700cfb393bc0f4fb85c42652146c6cb.ctex"
+uid="uid://c4scqk30b8ui0"
+path="res://.godot/imported/right curtain.png-52a5c02178b2a080fbbaf14978a298c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bedroom.jpg"
-dest_files=["res://.godot/imported/bedroom.jpg-5700cfb393bc0f4fb85c42652146c6cb.ctex"]
+source_file="res://assets/backgrounds/right curtain.png"
+dest_files=["res://.godot/imported/right curtain.png-52a5c02178b2a080fbbaf14978a298c7.ctex"]
 
 [params]
 
