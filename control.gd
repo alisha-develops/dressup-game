@@ -93,6 +93,8 @@ func _on_closeddrawer_mouse_exited() -> void:
 	closed_drawer.modulate = default_color
 
 func _on_closeddrawer_pressed() -> void:
+	if not has_dress:
+		return
 	cupboard_sound.play()
 	closed_drawer.visible = false
 	opened_drawer.visible = true
@@ -104,24 +106,24 @@ func _on_item_pressed(item) -> void:
 
 	if item.get_parent() == hanging_clothes:
 		has_dress = true
-	elif item.get_parent() == drawer_items:
-		jewelry_picked += 1
-
-	var all_jewelry_picked = jewelry_picked >= drawer_items.get_child_count()
-
-	cupboard_thought_anim.stop()
-	if has_dress and not all_jewelry_picked:
+		cupboard_thought_anim.stop()
 		cupboard_thought_label.text = "now some jewelry!"
 		cupboard_thought_anim.play("pop-in")
-	elif all_jewelry_picked and not has_dress:
-		cupboard_thought_label.text = "now pick a dress!"
-		cupboard_thought_anim.play("pop-in")
-	elif has_dress and all_jewelry_picked:
-		cupboard_thought_label.text = "let's try it on!"
-		cupboard_thought_anim.play("pop-in")
-		await get_tree().create_timer(1.5).timeout
-		move_curtains.play("close")
-		await move_curtains.animation_finished
+		return
+
+	if item.get_parent() == drawer_items:
+		var remaining = 0
+		for j in drawer_items.get_children():
+			if j.visible:
+				remaining += 1
+
+		if remaining == 0:
+			cupboard_thought_anim.stop()
+			cupboard_thought_label.text = "let's try it on!"
+			cupboard_thought_anim.play("pop-in")
+			await get_tree().create_timer(1.5).timeout
+			move_curtains.play("close")
+			await move_curtains.animation_finished
 
 func _on_item_gui_input(event: InputEvent, item) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
