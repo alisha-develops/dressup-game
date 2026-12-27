@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://vsj2kokf5svi"]
+
+[ext_resource type="Texture2D" uid="uid://duh8ptam4betv" path="res://assets/backgrounds/openedcupboard.png" id="1_1ow1c"]
+[ext_resource type="Script" uid="uid://cm6h1qb3j6udq" path="res://cupboardlayer.gd" id="1_ybbx1"]
+[ext_resource type="Texture2D" uid="uid://drinbr2akr27o" path="res://assets/extras/closed-drawer.png" id="2_ybbx1"]
+[ext_resource type="Texture2D" uid="uid://dos6qlub711gs" path="res://assets/extras/chosen dress.png" id="3_hluv4"]
+[ext_resource type="Texture2D" uid="uid://brmduvnst5jdg" path="res://assets/backgrounds/opened-drawer.png" id="4_frecd"]
+[ext_resource type="Texture2D" uid="uid://dsi8gghq6ngie" path="res://assets/extras/casual studs.png" id="5_tw1i1"]
+[ext_resource type="Texture2D" uid="uid://devujbjvgjj7o" path="res://assets/extras/casual necklace.png" id="6_4edbg"]
+[ext_resource type="Texture2D" uid="uid://x4mbki1issi2" path="res://assets/extras/yellow headband.png" id="7_81ksq"]
+[ext_resource type="Texture2D" uid="uid://cdoxxcpaqbkl6" path="res://assets/extras/casual bracelet.png" id="8_22eex"]
+[ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="9_8ky7h"]
+[ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="10_qvwu8"]
+[ext_resource type="Texture2D" uid="uid://nh7v4o1ha1n" path="res://assets/sprites/2nd.png" id="11_6r6mw"]
+
+[sub_resource type="Animation" id="Animation_kbped"]
+length = 0.5
+
+[sub_resource type="Animation" id="Animation_fj5cn"]
+resource_name = "float"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(566, -5), Vector2(566, -15), Vector2(566, -5)]
+}
+
+[sub_resource type="Animation" id="Animation_iy58a"]
+resource_name = "pop-in"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6a6wx"]
+_data = {
+&"RESET": SubResource("Animation_kbped"),
+&"float": SubResource("Animation_fj5cn"),
+&"pop-in": SubResource("Animation_iy58a")
+}
+
+[node name="cupboardlayer" type="Control" unique_id=1607028784]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ybbx1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=79533208]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -3.0
+offset_right = 1155.0
+offset_bottom = 650.0
+color = Color(0.9965299, 0.5108182, 0.74241924, 1)
+
+[node name="cupboard" type="TextureRect" parent="." unique_id=1386794666]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 14.0
+offset_right = 1085.0
+offset_bottom = 651.0
+texture = ExtResource("1_1ow1c")
+expand_mode = 1
+
+[node name="closed-drawer" type="TextureButton" parent="cupboard" unique_id=2036010936]
+layout_mode = 0
+offset_left = 253.0
+offset_top = 374.0
+offset_right = 521.0
+offset_bottom = 559.0
+texture_normal = ExtResource("2_ybbx1")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="hanging-clothes" type="Control" parent="cupboard" unique_id=1536896852]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="hanging-clothes" type="TextureRect" parent="cupboard/hanging-clothes" unique_id=552332593]
+layout_mode = 0
+offset_left = 644.0
+offset_top = 212.0
+offset_right = 743.0
+offset_bottom = 406.0
+texture = ExtResource("3_hluv4")
+expand_mode = 1
+
+[node name="opened-drawer" type="TextureRect" parent="cupboard" unique_id=1897370043]
+visible = false
+layout_mode = 0
+offset_right = 1054.0
+offset_bottom = 634.0
+texture = ExtResource("4_frecd")
+expand_mode = 1
+
+[node name="drawer-items" type="Control" parent="cupboard" unique_id=1609605612]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="studs" type="TextureButton" parent="cupboard/drawer-items" unique_id=486887009]
+layout_mode = 0
+offset_left = 388.0
+offset_top = 439.0
+offset_right = 428.0
+offset_bottom = 479.0
+texture_normal = ExtResource("5_tw1i1")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="heart-necklace" type="TextureButton" parent="cupboard/drawer-items" unique_id=1415282704]
+layout_mode = 0
+offset_left = 302.0
+offset_top = 437.0
+offset_right = 322.0
+offset_bottom = 472.0
+texture_normal = ExtResource("6_4edbg")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="yellow-headband" type="TextureButton" parent="cupboard/drawer-items" unique_id=1003266916]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 445.0
+offset_right = 368.0
+offset_bottom = 485.0
+texture_normal = ExtResource("7_81ksq")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="bracelet" type="TextureButton" parent="cupboard/drawer-items" unique_id=1240924976]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 432.0
+offset_right = 288.0
+offset_bottom = 495.0
+texture_normal = ExtResource("8_22eex")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="cupboard-thought" type="TextureRect" parent="cupboard" unique_id=1757257716]
+layout_mode = 0
+offset_left = 731.00006
+offset_top = 91.0
+offset_right = 942.6498
+offset_bottom = 277.9265
+rotation = 0.116937056
+scale = Vector2(1e-05, 1e-05)
+pivot_offset_ratio = Vector2(1, 1)
+texture = ExtResource("9_8ky7h")
+expand_mode = 1
+flip_h = true
+
+[node name="Label" type="Label" parent="cupboard/cupboard-thought" unique_id=753543018]
+layout_mode = 0
+offset_left = 14.804392
+offset_top = 33.92117
+offset_right = 203.50386
+offset_bottom = 153.92117
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
+theme_override_fonts/font = ExtResource("10_qvwu8")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="cupboard/cupboard-thought" unique_id=1979834867]
+libraries/ = SubResource("AnimationLibrary_6a6wx")
+
+[node name="corner-char" type="Sprite2D" parent="cupboard" unique_id=903552572]
+position = Vector2(977.0001, 465.00003)
+rotation = 0.15009832
+scale = Vector2(0.85708934, 0.8451353)
+texture = ExtResource("11_6r6mw")
