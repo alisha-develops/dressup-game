@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vsj2kokf5svi"]
 
 [ext_resource type="Texture2D" uid="uid://duh8ptam4betv" path="res://assets/backgrounds/openedcupboard.png" id="1_1ow1c"]
-[ext_resource type="Script" uid="uid://cm6h1qb3j6udq" path="res://cupboardlayer.gd" id="1_ybbx1"]
+[ext_resource type="Script" uid="uid://cm6h1qb3j6udq" path="res://scripts/cupboardlayer.gd" id="1_ybbx1"]
 [ext_resource type="Texture2D" uid="uid://drinbr2akr27o" path="res://assets/extras/closed-drawer.png" id="2_ybbx1"]
 [ext_resource type="Texture2D" uid="uid://dos6qlub711gs" path="res://assets/extras/chosen dress.png" id="3_hluv4"]
 [ext_resource type="Texture2D" uid="uid://brmduvnst5jdg" path="res://assets/backgrounds/opened-drawer.png" id="4_frecd"]

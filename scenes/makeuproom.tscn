@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bma6bgfc24ouc"]
 
 [ext_resource type="Texture2D" uid="uid://hhbfcktoyq46" path="res://assets/backgrounds/makeup-room.png" id="1_7n6fj"]
-[ext_resource type="Script" uid="uid://dv6awrjp3f8gq" path="res://makeuproom.gd" id="1_qfpek"]
+[ext_resource type="Script" uid="uid://dv6awrjp3f8gq" path="res://scripts/makeuproom.gd" id="1_qfpek"]
 [ext_resource type="Texture2D" uid="uid://bgtc4w74488ex" path="res://assets/sprites/mall look 1.png" id="2_qfpek"]
 [ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="3_uw6hm"]
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="4_6s1a8"]

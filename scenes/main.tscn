@@ -1,19 +1,19 @@
 [gd_scene format=3 uid="uid://r2nfl7o8qr3w"]
 
-[ext_resource type="Script" uid="uid://cj1thtq2ldq6" path="res://main.gd" id="1_w48qg"]
-[ext_resource type="Texture2D" uid="uid://cw2h0lut7803q" path="res://assets/backgrounds/bedroom.jpg" id="1_ycdy4"]
-[ext_resource type="Texture2D" uid="uid://c8olo3d8ptdxj" path="res://assets/sprites/1st.png" id="2_w48qg"]
-[ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="3_vivmo"]
-[ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="4_2cqfq"]
-[ext_resource type="PackedScene" uid="uid://vsj2kokf5svi" path="res://cupboardlayer.tscn" id="5_yaehf"]
-[ext_resource type="PackedScene" uid="uid://bma6bgfc24ouc" path="res://makeuproom.tscn" id="6_074og"]
-[ext_resource type="Texture2D" uid="uid://m6sr0yeprcld" path="res://assets/backgrounds/left curtain.png" id="7_cegan"]
-[ext_resource type="Texture2D" uid="uid://c4scqk30b8ui0" path="res://assets/backgrounds/right curtain.png" id="8_82xsv"]
-[ext_resource type="AudioStream" uid="uid://c4ml7rnvohr5r" path="res://assets/audio/bg.wav" id="9_getpj"]
-[ext_resource type="AudioStream" uid="uid://bwlx8n7qycgmm" path="res://assets/audio/blip.wav" id="10_ryguw"]
-[ext_resource type="AudioStream" uid="uid://c6bdxsc3lesnr" path="res://assets/audio/cupboard-sound.wav" id="11_d13ii"]
-[ext_resource type="AudioStream" uid="uid://dun4l0bxqn50o" path="res://assets/audio/magic-sparkle.wav" id="12_1u8w0"]
-[ext_resource type="AudioStream" uid="uid://c2kfvmpp06q51" path="res://assets/audio/pick.wav" id="13_0odxb"]
+[ext_resource type="Script" uid="uid://cj1thtq2ldq6" path="res://scripts/main.gd" id="1_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://cw2h0lut7803q" path="res://assets/backgrounds/bedroom.jpg" id="2_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://c8olo3d8ptdxj" path="res://assets/sprites/1st.png" id="3_jbj1t"]
+[ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="4_muem4"]
+[ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="5_dp3eg"]
+[ext_resource type="PackedScene" uid="uid://vsj2kokf5svi" path="res://scenes/cupboardlayer.tscn" id="6_0ld40"]
+[ext_resource type="PackedScene" uid="uid://bma6bgfc24ouc" path="res://scenes/makeuproom.tscn" id="7_gqmmt"]
+[ext_resource type="Texture2D" uid="uid://m6sr0yeprcld" path="res://assets/backgrounds/left curtain.png" id="8_yc10j"]
+[ext_resource type="Texture2D" uid="uid://c4scqk30b8ui0" path="res://assets/backgrounds/right curtain.png" id="9_jscy8"]
+[ext_resource type="AudioStream" uid="uid://c4ml7rnvohr5r" path="res://assets/audio/bg.wav" id="10_pm3ni"]
+[ext_resource type="AudioStream" uid="uid://bwlx8n7qycgmm" path="res://assets/audio/blip.wav" id="11_y6deb"]
+[ext_resource type="AudioStream" uid="uid://c6bdxsc3lesnr" path="res://assets/audio/cupboard-sound.wav" id="12_og1vs"]
+[ext_resource type="AudioStream" uid="uid://dun4l0bxqn50o" path="res://assets/audio/magic-sparkle.wav" id="13_2wyq8"]
+[ext_resource type="AudioStream" uid="uid://c2kfvmpp06q51" path="res://assets/audio/pick.wav" id="14_vxglm"]
 
 [sub_resource type="Animation" id="Animation_kbped"]
 length = 0.5
@@ -149,7 +149,7 @@ _data = {
 }
 
 [node name="main" type="Node2D" unique_id=706131661]
-script = ExtResource("1_w48qg")
+script = ExtResource("1_a8y0u")
 
 [node name="intro" type="Control" parent="." unique_id=1263942453]
 layout_mode = 3
@@ -162,13 +162,13 @@ layout_mode = 0
 offset_top = -3.0
 offset_right = 1157.0
 offset_bottom = 649.0
-texture = ExtResource("1_ycdy4")
+texture = ExtResource("2_jkv2x")
 expand_mode = 1
 stretch_mode = 6
 
 [node name="1St" type="Sprite2D" parent="intro" unique_id=1483293029]
 position = Vector2(419, 287)
-texture = ExtResource("2_w48qg")
+texture = ExtResource("3_jbj1t")
 
 [node name="thought" type="TextureRect" parent="intro" unique_id=1005055684]
 layout_mode = 0
@@ -177,7 +177,7 @@ offset_top = -13.663393
 offset_right = 916.0
 offset_bottom = 246.33661
 pivot_offset = Vector2(0, 260)
-texture = ExtResource("3_vivmo")
+texture = ExtResource("4_muem4")
 expand_mode = 1
 
 [node name="Label" type="Label" parent="intro/thought" unique_id=1933327258]
@@ -188,7 +188,7 @@ offset_right = 277.0
 offset_bottom = 198.0
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
-theme_override_fonts/font = ExtResource("4_2cqfq")
+theme_override_fonts/font = ExtResource("5_dp3eg")
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -197,10 +197,10 @@ autowrap_mode = 2
 [node name="AnimationPlayer" type="AnimationPlayer" parent="intro/thought" unique_id=1476065827]
 libraries/ = SubResource("AnimationLibrary_6a6wx")
 
-[node name="cupboardlayer" parent="." unique_id=1607028784 instance=ExtResource("5_yaehf")]
+[node name="cupboardlayer" parent="." unique_id=1607028784 instance=ExtResource("6_0ld40")]
 visible = false
 
-[node name="makeuproom" parent="." unique_id=25859083 instance=ExtResource("6_074og")]
+[node name="makeuproom" parent="." unique_id=25859083 instance=ExtResource("7_gqmmt")]
 visible = false
 
 [node name="curtains" type="CanvasLayer" parent="." unique_id=1604852973]
@@ -209,7 +209,7 @@ visible = false
 offset_left = -600.0
 offset_right = 51.0
 offset_bottom = 671.0
-texture = ExtResource("7_cegan")
+texture = ExtResource("8_yc10j")
 expand_mode = 1
 
 [node name="rightcurtain" type="TextureRect" parent="curtains" unique_id=1041615453]
@@ -217,27 +217,27 @@ offset_left = 1152.0
 offset_top = 2.0
 offset_right = 1775.0002
 offset_bottom = 673.0
-texture = ExtResource("8_82xsv")
+texture = ExtResource("9_jscy8")
 expand_mode = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="curtains" unique_id=1610156625]
 libraries/ = SubResource("AnimationLibrary_eh0v1")
 
 [node name="bg_music" type="AudioStreamPlayer" parent="." unique_id=1491511628]
-stream = ExtResource("9_getpj")
+stream = ExtResource("10_pm3ni")
 volume_db = -12.0
 autoplay = true
 
 [node name="blip" type="AudioStreamPlayer" parent="." unique_id=1816359759]
-stream = ExtResource("10_ryguw")
+stream = ExtResource("11_y6deb")
 
 [node name="cupboard_sound" type="AudioStreamPlayer" parent="." unique_id=781932050]
-stream = ExtResource("11_d13ii")
+stream = ExtResource("12_og1vs")
 
 [node name="sparkle_sound" type="AudioStreamPlayer" parent="." unique_id=721260251]
-stream = ExtResource("12_1u8w0")
+stream = ExtResource("13_2wyq8")
 
 [node name="pick_sound" type="AudioStreamPlayer" parent="." unique_id=409055441]
-stream = ExtResource("13_0odxb")
+stream = ExtResource("14_vxglm")
 
 [connection signal="gui_input" from="intro/thought" to="." method="_on_texture_rect_gui_input"]
