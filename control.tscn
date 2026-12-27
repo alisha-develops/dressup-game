@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://61uwpy4lbvob" path="res://assets/backgrounds/openedcupboard.png" id="6_knq72"]
 [ext_resource type="Texture2D" uid="uid://c4scqk30b8ui0" path="res://assets/backgrounds/right curtain.png" id="7_6a6wx"]
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="7_iy58a"]
+[ext_resource type="Texture2D" uid="uid://nh7v4o1ha1n" path="res://assets/sprites/2nd.png" id="7_ou021"]
 [ext_resource type="Texture2D" uid="uid://drinbr2akr27o" path="res://assets/extras/closed-drawer.png" id="7_xvdhi"]
 [ext_resource type="Texture2D" uid="uid://dos6qlub711gs" path="res://assets/extras/chosen dress.png" id="8_oq4si"]
 [ext_resource type="Texture2D" uid="uid://brmduvnst5jdg" path="res://assets/backgrounds/opened-drawer.png" id="9_m4egf"]
@@ -22,7 +23,7 @@
 [ext_resource type="AudioStream" uid="uid://c2kfvmpp06q51" path="res://assets/audio/pick.wav" id="20_v61lp"]
 
 [sub_resource type="Animation" id="Animation_kbped"]
-length = 0.001
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -30,22 +31,10 @@ tracks/0/path = NodePath(".:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(1e-05, 1e-05)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(566, -5)]
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
 }
 
 [sub_resource type="Animation" id="Animation_fj5cn"]
@@ -229,7 +218,6 @@ autowrap_mode = 2
 libraries/ = SubResource("AnimationLibrary_6a6wx")
 
 [node name="cupboardlayer" type="Control" parent="." unique_id=563946279]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -329,6 +317,42 @@ offset_bottom = 495.0
 texture_normal = ExtResource("13_3fl80")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="cupboard-thought" type="TextureRect" parent="cupboardlayer/cupboard" unique_id=1279199467]
+layout_mode = 0
+offset_left = 731.00006
+offset_top = 91.0
+offset_right = 942.6498
+offset_bottom = 277.9265
+rotation = 0.116937056
+scale = Vector2(1e-05, 1e-05)
+pivot_offset_ratio = Vector2(1, 1)
+texture = ExtResource("6_fj5cn")
+expand_mode = 1
+flip_h = true
+
+[node name="Label" type="Label" parent="cupboardlayer/cupboard/cupboard-thought" unique_id=1892607665]
+layout_mode = 0
+offset_left = 14.804392
+offset_top = 33.92117
+offset_right = 203.50386
+offset_bottom = 153.92117
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
+theme_override_fonts/font = ExtResource("7_iy58a")
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="cupboardlayer/cupboard/cupboard-thought" unique_id=744020877]
+libraries/ = SubResource("AnimationLibrary_6a6wx")
+
+[node name="corner-char" type="Sprite2D" parent="cupboardlayer/cupboard" unique_id=1915066226]
+position = Vector2(977.0001, 465.00003)
+rotation = 0.15009832
+scale = Vector2(0.85708934, 0.8451353)
+texture = ExtResource("7_ou021")
 
 [node name="curtains" type="CanvasLayer" parent="." unique_id=1604852973]
 

@@ -15,14 +15,20 @@ extends Node2D
 @onready var hanging_clothes = $"cupboardlayer/cupboard/hanging-clothes"
 
 @onready var bg_music = $bg_music
-@onready var blip = $blip
 @onready var cupboard_sound = $cupboard_sound
 @onready var sparkle_sound = $sparkle_sound
 @onready var pick_sound = $pick_sound
 
+@onready var cupboard_thought = $"cupboardlayer/cupboard/cupboard-thought"
+@onready var cupboard_thought_label = $"cupboardlayer/cupboard/cupboard-thought/Label"
+@onready var cupboard_thought_anim = $"cupboardlayer/cupboard/cupboard-thought/AnimationPlayer"
+
 var current_index = 0
 var notes = ["i need to go to the mall today..", "first i have to get ready tho :3", "okay fine, let's check my cupboard!"]
 var expressions = [ preload("res://assets/sprites/1st.png"), preload("res://assets/sprites/2nd.png"), preload("res://assets/sprites/3rd.png")]
+
+var has_dress = false
+var jewelry_picked = 0
 
 var glow_color = Color(1.3, 1.3, 1.3)
 var default_color = Color(1.0, 1.0, 1.0)
@@ -60,6 +66,9 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 			intro.visible = false
 			cupboard_layer.visible = true
 			move_curtains.play("open")
+			cupboard_thought_label.text = "i'll wear pink and yellow combo today!"
+			cupboard_thought_anim.play("pop-in")
+			
 			sparkle_sound.play()
 			return
 
@@ -69,9 +78,6 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 		thought_animation.stop()
 		thought_animation.play("pop-in")
 		thought_animation.queue("float")
-		
-		blip.pitch_scale = randf_range(0.9, 1.15)
-		blip.play()
 
 func _glow_on(item) -> void:
 	item.modulate = glow_color
@@ -95,6 +101,27 @@ func _on_closeddrawer_pressed() -> void:
 func _on_item_pressed(item) -> void:
 	sparkle_sound.play()
 	item.visible = false
+
+	if item.get_parent() == hanging_clothes:
+		has_dress = true
+	elif item.get_parent() == drawer_items:
+		jewelry_picked += 1
+
+	var all_jewelry_picked = jewelry_picked >= drawer_items.get_child_count()
+
+	cupboard_thought_anim.stop()
+	if has_dress and not all_jewelry_picked:
+		cupboard_thought_label.text = "now some jewelry!"
+		cupboard_thought_anim.play("pop-in")
+	elif all_jewelry_picked and not has_dress:
+		cupboard_thought_label.text = "now pick a dress!"
+		cupboard_thought_anim.play("pop-in")
+	elif has_dress and all_jewelry_picked:
+		cupboard_thought_label.text = "let's try it on!"
+		cupboard_thought_anim.play("pop-in")
+		await get_tree().create_timer(1.5).timeout
+		move_curtains.play("close")
+		await move_curtains.animation_finished
 
 func _on_item_gui_input(event: InputEvent, item) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
