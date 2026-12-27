@@ -14,6 +14,12 @@ extends Node2D
 @onready var drawer_items = $"cupboardlayer/cupboard/drawer-items"
 @onready var hanging_clothes = $"cupboardlayer/cupboard/hanging-clothes"
 
+@onready var bg_music = $bg_music
+@onready var blip = $blip
+@onready var cupboard_sound = $cupboard_sound
+@onready var sparkle_sound = $sparkle_sound
+@onready var pick_sound = $pick_sound
+
 var current_index = 0
 var notes = ["i need to go to the mall today..", "first i have to get ready tho :3", "okay fine, let's check my cupboard!"]
 var expressions = [ preload("res://assets/sprites/1st.png"), preload("res://assets/sprites/2nd.png"), preload("res://assets/sprites/3rd.png")]
@@ -32,11 +38,18 @@ func _ready():
 	thought_animation.play("pop-in")
 	thought_animation.queue("float")
 	
-	var glowy_things = [closed_drawer] + drawer_items.get_children() + hanging_clothes.get_children()
+	var grabbable_items = drawer_items.get_children() + hanging_clothes.get_children()
+	var glowy_things = [closed_drawer] + grabbable_items
 	
 	for item in glowy_things:
 		item.mouse_entered.connect(_glow_on.bind(item))
 		item.mouse_exited.connect(_glow_off.bind(item))
+		
+	for item in grabbable_items:
+		if item is TextureButton:
+			item.pressed.connect(_on_item_pressed.bind(item))
+		else:
+			item.gui_input.connect(_on_item_gui_input.bind(item))
 
 func _on_texture_rect_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -47,6 +60,7 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 			intro.visible = false
 			cupboard_layer.visible = true
 			move_curtains.play("open")
+			sparkle_sound.play()
 			return
 
 		thought_label.text = notes[current_index]
@@ -55,9 +69,13 @@ func _on_texture_rect_gui_input(event: InputEvent) -> void:
 		thought_animation.stop()
 		thought_animation.play("pop-in")
 		thought_animation.queue("float")
+		
+		blip.pitch_scale = randf_range(0.9, 1.15)
+		blip.play()
 
 func _glow_on(item) -> void:
 	item.modulate = glow_color
+	pick_sound.play()
 
 func _glow_off(item) -> void:
 	item.modulate = default_color
@@ -65,13 +83,19 @@ func _glow_off(item) -> void:
 func _on_closeddrawer_mouse_entered() -> void:
 	closed_drawer.modulate = glow_color
 
-
 func _on_closeddrawer_mouse_exited() -> void:
 	closed_drawer.modulate = default_color
 
-
 func _on_closeddrawer_pressed() -> void:
+	cupboard_sound.play()
 	closed_drawer.visible = false
 	opened_drawer.visible = true
 	drawer_items.visible = true
-	
+
+func _on_item_pressed(item) -> void:
+	sparkle_sound.play()
+	item.visible = false
+
+func _on_item_gui_input(event: InputEvent, item) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_on_item_pressed(item)
