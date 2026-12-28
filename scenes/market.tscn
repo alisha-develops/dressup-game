@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://dwhffx64f3s1l"]
+
+[ext_resource type="Texture2D" uid="uid://b7f60f1nbey1q" path="res://assets/backgrounds/market.png" id="1_qy6h4"]
+[ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="2_7bpo7"]
+[ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="3_d6tgm"]
+[ext_resource type="Texture2D" uid="uid://dt0m1fi8m61f7" path="res://assets/sprites/mall look 2.png" id="4_ygeob"]
+
+[sub_resource type="Animation" id="Animation_7bpo7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("marketbg/market-thought:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(752, 122)]
+}
+
+[sub_resource type="Animation" id="Animation_d6tgm"]
+resource_name = "market-thought"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("marketbg/market-thought:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(752, 122), Vector2(752, 101), Vector2(752, 117)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ygeob"]
+_data = {
+&"RESET": SubResource("Animation_7bpo7"),
+&"market-thought": SubResource("Animation_d6tgm")
+}
+
+[node name="market" type="Control" unique_id=886838868]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="marketbg" type="TextureRect" parent="." unique_id=1896677998]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_qy6h4")
+expand_mode = 1
+
+[node name="market-thought" type="TextureRect" parent="marketbg" unique_id=1338009743]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 122.0
+offset_right = 1052.0
+offset_bottom = 321.9997
+pivot_offset_ratio = Vector2(0, 1)
+texture = ExtResource("2_7bpo7")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="marketbg/market-thought" unique_id=642129048]
+layout_mode = 0
+offset_left = 58.999992
+offset_top = 46.999996
+offset_right = 247.69946
+offset_bottom = 167.0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
+theme_override_fonts/font = ExtResource("3_d6tgm")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="marketbg" unique_id=692025387]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ygeob")
+
+[node name="mall-looks" type="Sprite2D" parent="marketbg" unique_id=1558703829]
+position = Vector2(612, 406)
+rotation = 0.08726646
+scale = Vector2(0.522, 0.539)
+texture = ExtResource("4_ygeob")

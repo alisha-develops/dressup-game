@@ -7,7 +7,9 @@
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="5_dp3eg"]
 [ext_resource type="PackedScene" uid="uid://vsj2kokf5svi" path="res://scenes/cupboardlayer.tscn" id="6_0ld40"]
 [ext_resource type="PackedScene" uid="uid://bma6bgfc24ouc" path="res://scenes/makeuproom.tscn" id="7_gqmmt"]
+[ext_resource type="PackedScene" uid="uid://dwhffx64f3s1l" path="res://scenes/market.tscn" id="8_muem4"]
 [ext_resource type="Texture2D" uid="uid://m6sr0yeprcld" path="res://assets/backgrounds/left curtain.png" id="8_yc10j"]
+[ext_resource type="Script" uid="uid://c5umwvbgbk7gq" path="res://scripts/market.gd" id="9_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://c4scqk30b8ui0" path="res://assets/backgrounds/right curtain.png" id="9_jscy8"]
 [ext_resource type="AudioStream" uid="uid://c4ml7rnvohr5r" path="res://assets/audio/bg.wav" id="10_pm3ni"]
 [ext_resource type="AudioStream" uid="uid://bwlx8n7qycgmm" path="res://assets/audio/blip.wav" id="11_y6deb"]
@@ -203,6 +205,15 @@ visible = false
 
 [node name="makeuproom" parent="." unique_id=25859083 instance=ExtResource("7_gqmmt")]
 visible = false
+
+[node name="market" parent="." unique_id=886838868 instance=ExtResource("8_muem4")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+script = ExtResource("9_dp3eg")
 
 [node name="curtains" type="CanvasLayer" parent="." unique_id=1604852973]
 

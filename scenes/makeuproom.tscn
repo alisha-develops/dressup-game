@@ -51,9 +51,11 @@ _data = {
 
 [node name="makeuproom" type="Control" unique_id=25859083]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_qfpek")
 
 [node name="makeuproombg" type="TextureRect" parent="." unique_id=1015093745]
@@ -69,10 +71,10 @@ texture = ExtResource("2_qfpek")
 
 [node name="look1-thought" type="TextureRect" parent="makeuproombg" unique_id=73835400]
 layout_mode = 0
-offset_left = 171.0
-offset_top = 65.0
-offset_right = 471.0
-offset_bottom = 265.0
+offset_left = 168.0
+offset_top = 48.0
+offset_right = 468.0
+offset_bottom = 248.0
 pivot_offset = Vector2(150, 100)
 pivot_offset_ratio = Vector2(1, 1)
 texture = ExtResource("3_uw6hm")
