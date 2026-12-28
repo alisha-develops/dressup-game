@@ -8,3 +8,5 @@ func start_room() -> void:
 	visible = true
 	play_sound.emit("sparkle")
 	look1_thought_anim.play("pop-in")
+	get_tree().create_timer(0.8)
+	play_sound.emit("yay")

@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://c6bdxsc3lesnr" path="res://assets/audio/cupboard-sound.wav" id="12_og1vs"]
 [ext_resource type="AudioStream" uid="uid://dun4l0bxqn50o" path="res://assets/audio/magic-sparkle.wav" id="13_2wyq8"]
 [ext_resource type="AudioStream" uid="uid://c2kfvmpp06q51" path="res://assets/audio/pick.wav" id="14_vxglm"]
+[ext_resource type="AudioStream" uid="uid://c65d3aihr81kx" path="res://assets/audio/yay.wav" id="15_jkv2x"]
 
 [sub_resource type="Animation" id="Animation_kbped"]
 length = 0.5
@@ -239,5 +240,8 @@ stream = ExtResource("13_2wyq8")
 
 [node name="pick_sound" type="AudioStreamPlayer" parent="." unique_id=409055441]
 stream = ExtResource("14_vxglm")
+
+[node name="yay" type="AudioStreamPlayer" parent="." unique_id=324416528]
+stream = ExtResource("15_jkv2x")
 
 [connection signal="gui_input" from="intro/thought" to="." method="_on_texture_rect_gui_input"]

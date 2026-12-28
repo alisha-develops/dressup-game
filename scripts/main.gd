@@ -13,6 +13,7 @@ extends Node2D
 @onready var cupboard_sound = $cupboard_sound
 @onready var sparkle_sound = $sparkle_sound
 @onready var pick_sound = $pick_sound
+@onready var yay_sound = $yay
 
 var current_index = 0
 var notes = ["i need to go to the mall today..", "first i have to get ready tho :3", "okay fine, let's check my cupboard!"]
@@ -61,3 +62,4 @@ func _on_play_sound(sound_name: String) -> void:
 		"sparkle": sparkle_sound.play()
 		"pick": pick_sound.play()
 		"cupboard": cupboard_sound.play()
+		"yay": yay_sound.play()
