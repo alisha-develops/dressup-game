@@ -36,7 +36,6 @@ func next_step():
 		play_sound.emit("pick")
 		update_ui()
 	else:
-		print("bazar done!")
 		finished.emit()
 		
 func _input(event):

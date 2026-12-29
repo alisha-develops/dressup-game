@@ -207,13 +207,14 @@ visible = false
 visible = false
 
 [node name="market" parent="." unique_id=886838868 instance=ExtResource("8_muem4")]
-visible = false
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+offset_right = 1152.0
+offset_bottom = 648.0
 script = ExtResource("9_dp3eg")
+
+[node name="marketbg" parent="market" index="0" unique_id=1896677998]
+offset_top = -3.0
+offset_right = 6.0
+offset_bottom = 1.0
 
 [node name="curtains" type="CanvasLayer" parent="." unique_id=1604852973]
 
@@ -256,3 +257,5 @@ stream = ExtResource("14_vxglm")
 stream = ExtResource("15_jkv2x")
 
 [connection signal="gui_input" from="intro/thought" to="." method="_on_texture_rect_gui_input"]
+
+[editable path="market"]
