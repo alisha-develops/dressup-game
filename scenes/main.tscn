@@ -207,6 +207,7 @@ visible = false
 visible = false
 
 [node name="market" parent="." unique_id=886838868 instance=ExtResource("8_muem4")]
+visible = false
 offset_right = 1152.0
 offset_bottom = 648.0
 script = ExtResource("9_dp3eg")

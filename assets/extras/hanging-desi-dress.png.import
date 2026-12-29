@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7f60f1nbey1q"
-path="res://.godot/imported/market.png-a27010c5efb9707105c6842b3a05c8c5.ctex"
+uid="uid://c0n0nq62rcwwo"
+path="res://.godot/imported/hanging-desi-dress.png-534df687270fe93f1c0d5dd70543fe3f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/market.png"
-dest_files=["res://.godot/imported/market.png-a27010c5efb9707105c6842b3a05c8c5.ctex"]
+source_file="res://assets/extras/hanging-desi-dress.png"
+dest_files=["res://.godot/imported/hanging-desi-dress.png-534df687270fe93f1c0d5dd70543fe3f.ctex"]
 
 [params]
 
