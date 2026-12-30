@@ -4,15 +4,15 @@
 [ext_resource type="Script" uid="uid://c5umwvbgbk7gq" path="res://scripts/market.gd" id="1_ygeob"]
 [ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="2_7bpo7"]
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="3_d6tgm"]
-[ext_resource type="Texture2D" uid="uid://dt0m1fi8m61f7" path="res://assets/sprites/mall look 2.png" id="4_ygeob"]
 [ext_resource type="Texture2D" uid="uid://c0n0nq62rcwwo" path="res://assets/extras/hanging-desi-dress.png" id="5_ygeob"]
+[ext_resource type="Texture2D" uid="uid://drwsckendo2mk" path="res://assets/sprites/step-forward.png" id="6_ygeob"]
 
 [sub_resource type="Animation" id="Animation_7bpo7"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("marketbg/market-thought:position")
+tracks/0/path = NodePath("marketbg/player/market-thought:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -28,7 +28,7 @@ length = 2.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("marketbg/market-thought:position")
+tracks/0/path = NodePath("marketbg/player/market-thought:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -66,34 +66,6 @@ grow_vertical = 2
 texture = ExtResource("1_d6tgm")
 expand_mode = 1
 
-[node name="market-thought" type="TextureRect" parent="marketbg" unique_id=1338009743]
-layout_mode = 0
-offset_left = 752.0
-offset_top = 122.0
-offset_right = 1052.0
-offset_bottom = 321.99982
-pivot_offset_ratio = Vector2(0, 1)
-texture = ExtResource("2_7bpo7")
-expand_mode = 1
-
-[node name="Label" type="Label" parent="marketbg/market-thought" unique_id=642129048]
-layout_mode = 0
-offset_left = 58.999992
-offset_top = 46.999996
-offset_right = 247.69946
-offset_bottom = 167.0
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
-theme_override_fonts/font = ExtResource("3_d6tgm")
-theme_override_font_sizes/font_size = 22
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="marketbg/market-thought" unique_id=692025387]
-root_node = NodePath("../../..")
-libraries/ = SubResource("AnimationLibrary_ygeob")
-
 [node name="desi-choice" type="Control" parent="marketbg" unique_id=273607931]
 anchors_preset = 0
 offset_right = 40.0
@@ -113,6 +85,34 @@ position = Vector2(634.00006, 314)
 rotation = 0.08726645
 scale = Vector2(0.297, 0.307)
 
+[node name="market-thought" type="TextureRect" parent="marketbg/player" unique_id=1338009743]
+offset_left = 752.0
+offset_top = 122.0
+offset_right = 1024.0118
+offset_bottom = 306.35666
+scale = Vector2(2.91, 2.91)
+pivot_offset_ratio = Vector2(0, 1)
+texture = ExtResource("2_7bpo7")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="marketbg/player/market-thought" unique_id=642129048]
+layout_mode = 0
+offset_left = 40.067917
+offset_top = 29.716276
+offset_right = 228.76738
+offset_bottom = 149.71628
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.2810412, 0.014911833, 0.1995421, 1)
+theme_override_fonts/font = ExtResource("3_d6tgm")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="marketbg/player/market-thought" unique_id=692025387]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_ygeob")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="marketbg/player" unique_id=1812554652]
 position = Vector2(90.57715, 590.68274)
 rotation = -0.087266445
@@ -120,12 +120,14 @@ scale = Vector2(0.99999994, 0.9999998)
 shape = SubResource("RectangleShape2D_d6tgm")
 
 [node name="mall-looks" type="Sprite2D" parent="marketbg/player" unique_id=1558703829]
-texture = ExtResource("4_ygeob")
+texture = ExtResource("6_ygeob")
 
 [node name="walls" type="StaticBody2D" parent="marketbg" unique_id=666403478]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="marketbg/walls" unique_id=778396043]
+position = Vector2(-10, 0)
 build_mode = 1
 polygon = PackedVector2Array(-1, 0, 654, 1, 1149, 4, 837, 109, 1152, 7, 1150, 660, 1016, 650, 945, 581, 925, 252, 851, 139, 925, 475, 610, 478, 605, 372, 600, 373, 600, 443, 558, 471, 497, 503, 406, 527, 266, 556, 181, 559, 104, 535, 0, 551)
+metadata/_edit_lock_ = true
 
 [connection signal="pressed" from="marketbg/desi-choice/HangingDesiDress" to="." method="_on_hanging_desi_dress_pressed"]

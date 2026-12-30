@@ -3,16 +3,16 @@ extends Control
 signal play_sound(sound_name: String)
 signal finished
 
-@onready var thought = $"marketbg/market-thought/Label"
+@onready var thought = $"marketbg/player/market-thought/Label"
 @onready var player = $marketbg/player
 @onready var character = $"marketbg/player/mall-looks"
 @onready var desi_dress = $"marketbg/desi-choice/HangingDesiDress"
 
 var moments = [
 	{ "text": "ooh the bazar (market) is so lively today!",
-	  "expression": preload("res://assets/sprites/mall look 1.png") },
+	  "expression": preload("res://assets/sprites/step-backward.png") },
 	{ "text": "wait... look at that dress hanging over there! use WASD to walk to it.",
-	  "expression": preload("res://assets/sprites/mall look 2.png") },
+	  "expression": preload("res://assets/sprites/step-backward.png") },
 ]
 
 var walk_frames = [
@@ -57,18 +57,31 @@ func _input(event):
 	if visible and state < moments.size() - 1 and event is InputEventMouseButton and event.pressed:
 		next_step()
 		
-func _physics_process(_delta) -> void:
+func _physics_process(delta) -> void:
 	if not visible:
 		return
-		
+
 	var direction = Vector2.ZERO
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): direction.y -=1
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): direction.y +=1
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): direction.x -=1
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): direction.x +=1
-	
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP): direction.y -= 1
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN): direction.y += 1
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): direction.x -= 1
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): direction.x += 1
+
 	player.velocity = direction.normalized() * move_speed
 	player.move_and_slide()
+
+	if not has_dress:
+		if direction != Vector2.ZERO:
+			walk_timer += delta
+			if walk_timer >= walk_frame_speed:
+				walk_timer = 0.0
+				walk_frame_index += 1
+				if walk_frame_index >= walk_frames.size():
+					walk_frame_index = 0
+				character.texture = walk_frames[walk_frame_index]
+		else:
+			walk_timer = 0.0
+			character.texture = moments[state]["expression"]
 
 	if not has_dress:
 		var dress_center = desi_dress.global_position + (desi_dress.size / 2)
@@ -77,7 +90,7 @@ func _physics_process(_delta) -> void:
 		if dist < 290:
 			if not is_near_dress:
 				is_near_dress = true
-				desi_dress.modulate = Color(1.3, 1.3, 0.635, 1.0)
+				desi_dress.modulate = Color(1.3, 1.3, 1.023, 1.0)
 				thought.text = "ooh i love this! click the dress to try it on!"
 		else:
 			is_near_dress = false
