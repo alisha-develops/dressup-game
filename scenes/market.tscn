@@ -4,8 +4,12 @@
 [ext_resource type="Script" uid="uid://c5umwvbgbk7gq" path="res://scripts/market.gd" id="1_ygeob"]
 [ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="2_7bpo7"]
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="3_d6tgm"]
+[ext_resource type="Texture2D" uid="uid://jomo1wj8fa40" path="res://assets/extras/jhumki.png" id="4_4msli"]
+[ext_resource type="Texture2D" uid="uid://6d7jlqq5c0cx" path="res://assets/extras/kashmiri bangles.png" id="5_wa5cj"]
 [ext_resource type="Texture2D" uid="uid://c0n0nq62rcwwo" path="res://assets/extras/hanging-desi-dress.png" id="5_ygeob"]
+[ext_resource type="Texture2D" uid="uid://62ewahvghvge" path="res://assets/extras/flower necklace.png" id="6_k7ps5"]
 [ext_resource type="Texture2D" uid="uid://eoqqk5xhdycp" path="res://assets/sprites/step-forward.png" id="6_ygeob"]
+[ext_resource type="Texture2D" uid="uid://bal4fb4hejgxv" path="res://assets/extras/flower clips.png" id="7_1syoy"]
 
 [sub_resource type="Animation" id="Animation_7bpo7"]
 length = 0.001
@@ -83,6 +87,53 @@ offset_right = 713.0
 offset_bottom = 1033.0
 scale = Vector2(0.22226557, 0.23433341)
 texture_normal = ExtResource("5_ygeob")
+
+[node name="jhumki" type="TextureButton" parent="marketbg/desi-choice" unique_id=2094145388]
+layout_mode = 0
+offset_left = 997.00006
+offset_top = 467.0
+offset_right = 1077.9845
+offset_bottom = 547.0145
+rotation = 0.3228859
+scale = Vector2(0.22226557, 0.23433341)
+texture_normal = ExtResource("4_4msli")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="kashmiri_bangles" type="TextureButton" parent="marketbg/desi-choice" unique_id=447238983]
+layout_mode = 0
+offset_left = 983.99994
+offset_top = 437.00003
+offset_right = 1123.4731
+offset_bottom = 629.0342
+scale = Vector2(0.22226557, 0.23433341)
+texture_normal = ExtResource("5_wa5cj")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="flower_neckalce" type="TextureButton" parent="marketbg/desi-choice" unique_id=1248304200]
+layout_mode = 0
+offset_left = 1041.9999
+offset_top = 449.99994
+offset_right = 1154.4777
+offset_bottom = 595.092
+rotation = 0.40142572
+scale = Vector2(0.22226557, 0.23433341)
+texture_normal = ExtResource("6_k7ps5")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="flower_clips" type="TextureButton" parent="marketbg/desi-choice" unique_id=1569156603]
+layout_mode = 0
+offset_left = 1010.00006
+offset_top = 456.0
+offset_right = 1086.4855
+offset_bottom = 541.34863
+rotation = -0.31415927
+scale = Vector2(0.22226557, 0.23433341)
+texture_normal = ExtResource("7_1syoy")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="player" type="CharacterBody2D" parent="marketbg" unique_id=913911811]
 position = Vector2(634.00006, 314)

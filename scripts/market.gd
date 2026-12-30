@@ -7,6 +7,10 @@ signal finished
 @onready var player = $marketbg/player
 @onready var character = $"marketbg/player/mall-looks"
 @onready var desi_dress = $"marketbg/desi-choice/HangingDesiDress"
+@onready var desi_choice = $"marketbg/desi-choice"
+
+var desi_jewelry: Array[TextureButton] = []
+var jewelry_picked = 0
 
 var moments = [
 	{ "text": "ooh the market is so lively today! let's roam around :D",
@@ -31,14 +35,21 @@ var has_dress = false
 
 func _ready() -> void:
 	visible = false
+	for item in desi_choice.get_children():
+		if item != desi_dress and item is TextureButton:
+			desi_jewelry.append(item)
+			item.pressed.connect(_pick_jewelry.bind(item))
 
 func start_room():
 	play_sound.emit("sparkle")
 	visible = true
 	state = 0
-	update_ui()
+	has_dress = false
+	jewelry_picked = 0
 	desi_dress.visible = true
 	desi_dress.modulate = Color(1, 1, 1)
+	for item in desi_jewelry:
+		item.visible = false
 	update_ui()
 	
 func update_ui():
@@ -104,6 +115,20 @@ func _on_hanging_desi_dress_pressed() -> void:
 
 	has_dress = true
 	desi_dress.visible = false
+	for item in desi_jewelry:
+		item.visible = true
 	play_sound.emit("sparkle")
 	thought.text = "I look so good in this! Let's check for matching jewelry!"
 	character.texture = preload("res://assets/sprites/cultural look 1.png")
+
+func _pick_jewelry(item: TextureButton) -> void:
+	if not has_dress:
+		return
+
+	item.visible = false
+	jewelry_picked += 1
+	play_sound.emit("pick")
+
+	if jewelry_picked >= desi_jewelry.size():
+		play_sound.emit("yay")
+		thought.text = "all dressed up! i love my look very much aaa"
