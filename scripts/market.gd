@@ -22,7 +22,7 @@ var walk_frames = [
 
 var walk_timer = 0.0
 var walk_frame_index = 0
-var walk_frame_speed = 0.2
+var walk_frame_speed = 0.08
 
 var state = 0
 var move_speed = 220.0
@@ -91,7 +91,7 @@ func _physics_process(delta) -> void:
 			if not is_near_dress:
 				is_near_dress = true
 				desi_dress.modulate = Color(1.3, 1.3, 1.023, 1.0)
-				thought.text = "ooh i love this! click the dress to try it on!"
+				thought.text = "ooh i love this!!"
 		else:
 			is_near_dress = false
 			desi_dress.modulate = Color(1, 1, 1)

@@ -19,7 +19,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(752, 122)]
+"values": [Vector2(292.57153, -240.56781)]
 }
 
 [sub_resource type="Animation" id="Animation_d6tgm"]
@@ -35,7 +35,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 1, 2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(752, 122), Vector2(752, 101), Vector2(752, 117)]
+"values": [Vector2(292.57153, -240.56781), Vector2(290.9368, -296.01556), Vector2(292.57153, -240.56781)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ygeob"]
@@ -86,10 +86,10 @@ rotation = 0.08726645
 scale = Vector2(0.297, 0.307)
 
 [node name="market-thought" type="TextureRect" parent="marketbg/player" unique_id=1338009743]
-offset_left = 752.0
-offset_top = 122.0
-offset_right = 1024.0118
-offset_bottom = 306.35666
+offset_left = 292.57153
+offset_top = -240.56781
+offset_right = 564.5835
+offset_bottom = -56.211517
 scale = Vector2(2.91, 2.91)
 pivot_offset_ratio = Vector2(0, 1)
 texture = ExtResource("2_7bpo7")
@@ -108,6 +108,7 @@ theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+metadata/_edit_lock_ = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="marketbg/player/market-thought" unique_id=692025387]
 root_node = NodePath("../../../..")
