@@ -65,6 +65,15 @@ _data = {
 &"pop-in": SubResource("Animation_iy58a")
 }
 
+[sub_resource type="Gradient" id="Gradient_y6deb"]
+offsets = PackedFloat32Array(0, 0.072289154, 0.4939759, 1)
+colors = PackedColorArray(0.73, 0.4088, 0.6068734, 1, 0.4926996, 0.34357992, 0.5347688, 1, 0.79717195, 0.24802026, 0.50328135, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_og1vs"]
+gradient = SubResource("Gradient_y6deb")
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 1)
+
 [sub_resource type="Animation" id="Animation_sky72"]
 length = 0.001
 tracks/0/type = "value"
@@ -155,14 +164,6 @@ _data = {
 &"open": SubResource("Animation_pxugv")
 }
 
-[sub_resource type="Gradient" id="Gradient_y6deb"]
-offsets = PackedFloat32Array(0, 0.072289154, 0.4939759, 1)
-colors = PackedColorArray(0.73, 0.4088, 0.6068734, 1, 0.4926996, 0.34357992, 0.5347688, 1, 0.79717195, 0.24802026, 0.50328135, 1, 1, 1, 1, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_og1vs"]
-gradient = SubResource("Gradient_y6deb")
-fill_from = Vector2(0.54347825, 0.6130435)
-
 [node name="main" type="Node2D" unique_id=706131661]
 script = ExtResource("1_a8y0u")
 
@@ -228,33 +229,6 @@ offset_top = -3.0
 offset_right = 6.0
 offset_bottom = 1.0
 
-[node name="market-thought" parent="market/marketbg/player" parent_id_path=PackedInt32Array(886838868, 913911811) index="0" unique_id=1338009743]
-offset_left = 292.57153
-offset_top = -240.56781
-offset_right = 564.5835
-offset_bottom = -56.211517
-
-[node name="curtains" type="CanvasLayer" parent="." unique_id=1604852973]
-visible = false
-
-[node name="leftcurtain" type="TextureRect" parent="curtains" unique_id=1466363408]
-offset_left = -600.0
-offset_right = 51.0
-offset_bottom = 671.0
-texture = ExtResource("8_yc10j")
-expand_mode = 1
-
-[node name="rightcurtain" type="TextureRect" parent="curtains" unique_id=1041615453]
-offset_left = 1152.0
-offset_top = 2.0
-offset_right = 1775.0002
-offset_bottom = 673.0
-texture = ExtResource("9_jscy8")
-expand_mode = 1
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="curtains" unique_id=1610156625]
-libraries/ = SubResource("AnimationLibrary_eh0v1")
-
 [node name="bg_music" type="AudioStreamPlayer" parent="." unique_id=1491511628]
 stream = ExtResource("10_pm3ni")
 volume_db = -12.0
@@ -296,10 +270,10 @@ expand_mode = 1
 
 [node name="Label" type="Label" parent="start/TextureRect2" unique_id=678171919]
 layout_mode = 0
-offset_left = 36.0
-offset_top = 43.0
-offset_right = 1649.0
-offset_bottom = 404.0
+offset_left = 80.0
+offset_top = 46.0
+offset_right = 1693.0
+offset_bottom = 407.0
 theme_override_fonts/font = ExtResource("3_yc10j")
 theme_override_font_sizes/font_size = 71
 text = "Help her get ready for the day!
@@ -322,6 +296,26 @@ stretch_mode = 5
 position = Vector2(979.99994, 389)
 scale = Vector2(0.844, 0.83563536)
 texture = ExtResource("5_pm3ni")
+
+[node name="curtains" type="CanvasLayer" parent="." unique_id=1604852973]
+
+[node name="leftcurtain" type="TextureRect" parent="curtains" unique_id=1466363408]
+offset_left = -600.0
+offset_right = 51.0
+offset_bottom = 671.0
+texture = ExtResource("8_yc10j")
+expand_mode = 1
+
+[node name="rightcurtain" type="TextureRect" parent="curtains" unique_id=1041615453]
+offset_left = 1152.0
+offset_top = 2.0
+offset_right = 1775.0002
+offset_bottom = 673.0
+texture = ExtResource("9_jscy8")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="curtains" unique_id=1610156625]
+libraries/ = SubResource("AnimationLibrary_eh0v1")
 
 [connection signal="gui_input" from="intro/thought" to="." method="_on_texture_rect_gui_input"]
 [connection signal="pressed" from="start/TextureButton" to="." method="_on_texture_button_pressed"]

@@ -84,5 +84,15 @@ func _on_play_sound(sound_name: String) -> void:
 
 
 func _on_texture_button_pressed() -> void:
+	pick_sound.play()
+	sparkle_sound.play()
+	move_curtains.play("close")
+	await move_curtains.animation_finished
 	$start.visible = false
-	$intro.visible = true
+	intro.visible = true
+	thought_label.text = notes[current_index]
+	characters.texture = expressions[current_index]
+	thought_animation.play("pop-in")
+	thought_animation.queue("float")
+	move_curtains.play("open")
+	

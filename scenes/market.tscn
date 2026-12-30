@@ -90,10 +90,10 @@ rotation = 0.08726645
 scale = Vector2(0.297, 0.307)
 
 [node name="market-thought" type="TextureRect" parent="marketbg/player" unique_id=1338009743]
-offset_left = 290.9368
-offset_top = -296.01556
-offset_right = 562.9487
-offset_bottom = -111.65927
+offset_left = 292.57153
+offset_top = -240.56781
+offset_right = 564.5835
+offset_bottom = -56.211517
 scale = Vector2(2.91, 2.91)
 pivot_offset_ratio = Vector2(0, 1)
 texture = ExtResource("2_7bpo7")

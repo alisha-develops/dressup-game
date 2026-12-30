@@ -9,9 +9,9 @@ signal finished
 @onready var desi_dress = $"marketbg/desi-choice/HangingDesiDress"
 
 var moments = [
-	{ "text": "ooh the bazar (market) is so lively today!",
+	{ "text": "ooh the market is so lively today! let's roam around :D",
 	  "expression": preload("res://assets/sprites/step-backward.png") },
-	{ "text": "wait... look at that dress hanging over there! use WASD to walk to it.",
+	{ "text": "wait... look at that dress hanging over there! let's go towards it!",
 	  "expression": preload("res://assets/sprites/step-backward.png") },
 ]
 
@@ -72,6 +72,8 @@ func _physics_process(delta) -> void:
 
 	if not has_dress:
 		if direction != Vector2.ZERO:
+			if state == 0:
+				next_step()
 			walk_timer += delta
 			if walk_timer >= walk_frame_speed:
 				walk_timer = 0.0
@@ -91,7 +93,7 @@ func _physics_process(delta) -> void:
 			if not is_near_dress:
 				is_near_dress = true
 				desi_dress.modulate = Color(1.3, 1.3, 1.023, 1.0)
-				thought.text = "ooh i love this!!"
+				thought.text = "ooh i love this! let me buy it & try it on"
 		else:
 			is_near_dress = false
 			desi_dress.modulate = Color(1, 1, 1)
