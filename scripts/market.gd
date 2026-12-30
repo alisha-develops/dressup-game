@@ -24,6 +24,14 @@ var walk_frames = [
 	preload("res://assets/sprites/step-backward.png"),
 ]
 
+var desi_walk_frames = [
+	preload("res://assets/sprites/in-desi-dress.png"),
+	preload("res://assets/sprites/in-desi-dress2.png"),
+]
+
+var desi_idle = preload("res://assets/sprites/in-desi-dress.png")
+var final_look = preload("res://assets/sprites/cultural look 1.png")
+
 var walk_timer = 0.0
 var walk_frame_index = 0
 var walk_frame_speed = 0.08
@@ -83,19 +91,26 @@ func _physics_process(delta) -> void:
 	player.move_and_slide()
 	var all_jewelry_picked = jewelry_picked >= desi_jewelry.size()
 
-	if not has_dress:
-		if direction != Vector2.ZERO:
-			if state == 0:
-				next_step()
-			walk_timer += delta
-			if walk_timer >= walk_frame_speed:
-				walk_timer = 0.0
-				walk_frame_index += 1
-				if walk_frame_index >= walk_frames.size():
-					walk_frame_index = 0
-				character.texture = walk_frames[walk_frame_index]
-		else:
+	if all_jewelry_picked:
+		walk_timer = 0.0
+		character.texture = final_look
+	elif direction != Vector2.ZERO:
+		if not has_dress and state == 0:
+			next_step()
+
+		walk_timer += delta
+		if walk_timer >= walk_frame_speed:
 			walk_timer = 0.0
+			walk_frame_index += 1
+			var current_frames = desi_walk_frames if has_dress else walk_frames
+			if walk_frame_index >= current_frames.size():
+				walk_frame_index = 0
+			character.texture = current_frames[walk_frame_index]
+	else:
+		walk_timer = 0.0
+		if has_dress:
+			character.texture = desi_idle
+		else:
 			character.texture = moments[state]["expression"]
 
 	if not has_dress:
@@ -136,7 +151,7 @@ func _on_hanging_desi_dress_pressed() -> void:
 		item.visible = true
 	play_sound.emit("sparkle")
 	thought.text = "woww!! i look GORG in this, i should find some matching jewelry around!!"
-	character.texture = preload("res://assets/sprites/in-desi-dress.png")
+	character.texture = desi_idle
 
 func _pick_jewelry(item: TextureButton) -> void:
 	if not has_dress or item.modulate == Color(1, 1, 1):
@@ -150,4 +165,8 @@ func _pick_jewelry(item: TextureButton) -> void:
 	if jewelry_picked >= desi_jewelry.size():
 		play_sound.emit("yay")
 		thought.text = "all dressed up! i love my look very much aaa"
-		character.texture = preload("res://assets/sprites/cultural look 1.png")
+		character.texture = final_look
+		await get_tree().create_timer(4.0).timeout
+		thought.text = "okay, time to go home!"
+		await get_tree().create_timer(1.8).timeout
+		finished.emit()
