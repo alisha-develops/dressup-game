@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" uid="uid://bma6bgfc24ouc" path="res://scenes/makeuproom.tscn" id="7_gqmmt"]
 [ext_resource type="PackedScene" uid="uid://dwhffx64f3s1l" path="res://scenes/market.tscn" id="8_muem4"]
 [ext_resource type="Texture2D" uid="uid://m6sr0yeprcld" path="res://assets/backgrounds/left curtain.png" id="8_yc10j"]
-[ext_resource type="Script" uid="uid://c5umwvbgbk7gq" path="res://scripts/market.gd" id="9_dp3eg"]
 [ext_resource type="Texture2D" uid="uid://c4scqk30b8ui0" path="res://assets/backgrounds/right curtain.png" id="9_jscy8"]
 [ext_resource type="AudioStream" uid="uid://c4ml7rnvohr5r" path="res://assets/audio/bg.wav" id="10_pm3ni"]
 [ext_resource type="AudioStream" uid="uid://bwlx8n7qycgmm" path="res://assets/audio/blip.wav" id="11_y6deb"]
@@ -210,7 +209,6 @@ visible = false
 visible = false
 offset_right = 1152.0
 offset_bottom = 648.0
-script = ExtResource("9_dp3eg")
 
 [node name="marketbg" parent="market" index="0" unique_id=1896677998]
 offset_top = -3.0

@@ -4,20 +4,30 @@ signal play_sound(sound_name: String)
 signal finished
 
 @onready var thought = $"marketbg/market-thought/Label"
-@onready var character = $"marketbg/mall-looks"
+@onready var player = $marketbg/player
+@onready var character = $"marketbg/player/mall-looks"
+@onready var desi_dress = $"marketbg/desi-choice/HangingDesiDress"
 
 var moments = [
 	{ "text": "ooh the bazar (market) is so lively today!",
-	"expression": preload("res://assets/sprites/mall look 1.png")},
-	{ "text": "wait... look at those dresses hanging over there!",
-	"expression": preload("res://assets/sprites/mall look 2.png")},
-	{ "text": "let's buy them and go home to try them on! :D",
-	"expression": preload("res://assets/sprites/mall look 3.png")},
+	  "expression": preload("res://assets/sprites/mall look 1.png") },
+	{ "text": "wait... look at that dress hanging over there! use WASD to walk to it.",
+	  "expression": preload("res://assets/sprites/mall look 2.png") },
 ]
+
+var walk_frames = [
+	preload("res://assets/sprites/step-forward.png"),
+	preload("res://assets/sprites/step-backward.png"),
+]
+
+var walk_timer = 0.0
+var walk_frame_index = 0
+var walk_frame_speed = 0.2
 
 var state = 0
 var move_speed = 220.0
 var is_near_dress = false
+var has_dress = false
 
 func _ready() -> void:
 	visible = false
@@ -26,6 +36,9 @@ func start_room():
 	play_sound.emit("sparkle")
 	visible = true
 	state = 0
+	update_ui()
+	desi_dress.visible = true
+	desi_dress.modulate = Color(1, 1, 1)
 	update_ui()
 	
 func update_ui():
@@ -38,14 +51,13 @@ func next_step():
 	if state < moments.size():
 		play_sound.emit("pick")
 		update_ui()
-	else:
-		finished.emit()
+
 		
 func _input(event):
-	if visible and event is InputEventMouseButton and event.pressed:
+	if visible and state < moments.size() - 1 and event is InputEventMouseButton and event.pressed:
 		next_step()
 		
-func _process(delta) -> void:
+func _physics_process(_delta) -> void:
 	if not visible:
 		return
 		
@@ -55,7 +67,28 @@ func _process(delta) -> void:
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT): direction.x -=1
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT): direction.x +=1
 	
-	character.position += direction.normalized() * move_speed * delta
+	player.velocity = direction.normalized() * move_speed
+	player.move_and_slide()
 
-	character.position.x = clamp(character.position.x, 120, 1050)
-	character.position.y = clamp(character.position.y, 260, 520)
+	if not has_dress:
+		var dress_center = desi_dress.global_position + (desi_dress.size / 2)
+		var dist = player.global_position.distance_to(dress_center)
+
+		if dist < 290:
+			if not is_near_dress:
+				is_near_dress = true
+				desi_dress.modulate = Color(1.3, 1.3, 0.635, 1.0)
+				thought.text = "ooh i love this! click the dress to try it on!"
+		else:
+			is_near_dress = false
+			desi_dress.modulate = Color(1, 1, 1)
+			
+func _on_hanging_desi_dress_pressed() -> void:
+	if not is_near_dress or has_dress:
+		return
+
+	has_dress = true
+	desi_dress.visible = false
+	play_sound.emit("sparkle")
+	thought.text = "I look so good in this! Let's check for matching jewelry!"
+	character.texture = preload("res://assets/sprites/cultural look 1.png")

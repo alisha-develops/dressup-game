@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dwhffx64f3s1l"]
 
 [ext_resource type="Texture2D" uid="uid://b442nlqnm5tj5" path="res://assets/backgrounds/marketbg.png" id="1_d6tgm"]
+[ext_resource type="Script" uid="uid://c5umwvbgbk7gq" path="res://scripts/market.gd" id="1_ygeob"]
 [ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="2_7bpo7"]
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="3_d6tgm"]
 [ext_resource type="Texture2D" uid="uid://dt0m1fi8m61f7" path="res://assets/sprites/mall look 2.png" id="4_ygeob"]
@@ -43,6 +44,9 @@ _data = {
 &"market-thought": SubResource("Animation_d6tgm")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d6tgm"]
+size = Vector2(134.62766, 76.02786)
+
 [node name="market" type="Control" unique_id=886838868]
 layout_mode = 3
 anchors_preset = 15
@@ -50,6 +54,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ygeob")
 
 [node name="marketbg" type="TextureRect" parent="." unique_id=1896677998]
 layout_mode = 1
@@ -89,12 +94,6 @@ autowrap_mode = 2
 root_node = NodePath("../../..")
 libraries/ = SubResource("AnimationLibrary_ygeob")
 
-[node name="mall-looks" type="Sprite2D" parent="marketbg" unique_id=1558703829]
-position = Vector2(634.00006, 314)
-rotation = 0.08726646
-scale = Vector2(0.297, 0.307)
-texture = ExtResource("4_ygeob")
-
 [node name="desi-choice" type="Control" parent="marketbg" unique_id=273607931]
 anchors_preset = 0
 offset_right = 40.0
@@ -108,3 +107,25 @@ offset_right = 713.0
 offset_bottom = 1033.0
 scale = Vector2(0.22226557, 0.23433341)
 texture_normal = ExtResource("5_ygeob")
+
+[node name="player" type="CharacterBody2D" parent="marketbg" unique_id=913911811]
+position = Vector2(634.00006, 314)
+rotation = 0.08726645
+scale = Vector2(0.297, 0.307)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="marketbg/player" unique_id=1812554652]
+position = Vector2(90.57715, 590.68274)
+rotation = -0.087266445
+scale = Vector2(0.99999994, 0.9999998)
+shape = SubResource("RectangleShape2D_d6tgm")
+
+[node name="mall-looks" type="Sprite2D" parent="marketbg/player" unique_id=1558703829]
+texture = ExtResource("4_ygeob")
+
+[node name="walls" type="StaticBody2D" parent="marketbg" unique_id=666403478]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="marketbg/walls" unique_id=778396043]
+build_mode = 1
+polygon = PackedVector2Array(-1, 0, 654, 1, 1149, 4, 837, 109, 1152, 7, 1150, 660, 1016, 650, 945, 581, 925, 252, 851, 139, 925, 475, 610, 478, 605, 372, 600, 373, 600, 443, 558, 471, 497, 503, 406, 527, 266, 556, 181, 559, 104, 535, 0, 551)
+
+[connection signal="pressed" from="marketbg/desi-choice/HangingDesiDress" to="." method="_on_hanging_desi_dress_pressed"]
