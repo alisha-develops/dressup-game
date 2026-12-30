@@ -50,6 +50,7 @@ func start_room():
 	desi_dress.modulate = Color(1, 1, 1)
 	for item in desi_jewelry:
 		item.visible = false
+		item.modulate = Color(1, 1, 1)
 	update_ui()
 	
 func update_ui():
@@ -80,6 +81,7 @@ func _physics_process(delta) -> void:
 
 	player.velocity = direction.normalized() * move_speed
 	player.move_and_slide()
+	var all_jewelry_picked = jewelry_picked >= desi_jewelry.size()
 
 	if not has_dress:
 		if direction != Vector2.ZERO:
@@ -109,6 +111,21 @@ func _physics_process(delta) -> void:
 			is_near_dress = false
 			desi_dress.modulate = Color(1, 1, 1)
 			
+	elif not all_jewelry_picked:
+		for item in desi_jewelry:
+			if not item.visible:
+				continue
+
+			var item_center = item.global_position + (item.size / 2)
+			var dist = player.global_position.distance_to(item_center)
+
+			if dist < 290:
+				if item.modulate == Color(1, 1, 1):
+					item.modulate = Color(1.3, 1.3, 1.023, 1.0)
+					thought.text = "there it is!"
+			else:
+				item.modulate = Color(1, 1, 1)
+			
 func _on_hanging_desi_dress_pressed() -> void:
 	if not is_near_dress or has_dress:
 		return
@@ -118,17 +135,19 @@ func _on_hanging_desi_dress_pressed() -> void:
 	for item in desi_jewelry:
 		item.visible = true
 	play_sound.emit("sparkle")
-	thought.text = "I look so good in this! Let's check for matching jewelry!"
-	character.texture = preload("res://assets/sprites/cultural look 1.png")
+	thought.text = "woww!! i look GORG in this, i should find some matching jewelry around!!"
+	character.texture = preload("res://assets/sprites/in-desi-dress.png")
 
 func _pick_jewelry(item: TextureButton) -> void:
-	if not has_dress:
+	if not has_dress or item.modulate == Color(1, 1, 1):
 		return
 
 	item.visible = false
+	item.modulate = Color(1, 1, 1)
 	jewelry_picked += 1
 	play_sound.emit("pick")
 
 	if jewelry_picked >= desi_jewelry.size():
 		play_sound.emit("yay")
 		thought.text = "all dressed up! i love my look very much aaa"
+		character.texture = preload("res://assets/sprites/cultural look 1.png")
