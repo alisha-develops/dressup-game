@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="2_7bpo7"]
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="3_d6tgm"]
 [ext_resource type="Texture2D" uid="uid://c0n0nq62rcwwo" path="res://assets/extras/hanging-desi-dress.png" id="5_ygeob"]
-[ext_resource type="Texture2D" uid="uid://drwsckendo2mk" path="res://assets/sprites/step-forward.png" id="6_ygeob"]
+[ext_resource type="Texture2D" uid="uid://eoqqk5xhdycp" path="res://assets/sprites/step-forward.png" id="6_ygeob"]
 
 [sub_resource type="Animation" id="Animation_7bpo7"]
 length = 0.001
@@ -61,6 +61,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 97.0
+offset_right = 3.0
+offset_bottom = 97.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_d6tgm")
@@ -86,10 +90,10 @@ rotation = 0.08726645
 scale = Vector2(0.297, 0.307)
 
 [node name="market-thought" type="TextureRect" parent="marketbg/player" unique_id=1338009743]
-offset_left = 292.57153
-offset_top = -240.56781
-offset_right = 564.5835
-offset_bottom = -56.211517
+offset_left = 290.9368
+offset_top = -296.01556
+offset_right = 562.9487
+offset_bottom = -111.65927
 scale = Vector2(2.91, 2.91)
 pivot_offset_ratio = Vector2(0, 1)
 texture = ExtResource("2_7bpo7")

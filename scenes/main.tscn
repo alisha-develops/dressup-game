@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://r2nfl7o8qr3w"]
 
 [ext_resource type="Script" uid="uid://cj1thtq2ldq6" path="res://scripts/main.gd" id="1_a8y0u"]
+[ext_resource type="Texture2D" uid="uid://b2b1jgsea3ibm" path="res://assets/extras/line.png" id="2_gqmmt"]
 [ext_resource type="Texture2D" uid="uid://cw2h0lut7803q" path="res://assets/backgrounds/bedroom.jpg" id="2_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://c8olo3d8ptdxj" path="res://assets/sprites/1st.png" id="3_jbj1t"]
+[ext_resource type="FontFile" uid="uid://drrudki7mtsgq" path="res://assets/fonts/LibreCaslonDisplay-Regular.ttf" id="3_yc10j"]
+[ext_resource type="Texture2D" uid="uid://dpghg08empntw" path="res://assets/extras/start.png" id="4_jscy8"]
 [ext_resource type="Texture2D" uid="uid://dno4nepok2bqn" path="res://assets/extras/thought.png" id="4_muem4"]
 [ext_resource type="FontVariation" uid="uid://dc7uhbr36wh0a" path="res://new_font_variation.tres" id="5_dp3eg"]
+[ext_resource type="Texture2D" uid="uid://c13jwcqis76wd" path="res://assets/sprites/5th.png" id="5_pm3ni"]
 [ext_resource type="PackedScene" uid="uid://vsj2kokf5svi" path="res://scenes/cupboardlayer.tscn" id="6_0ld40"]
 [ext_resource type="PackedScene" uid="uid://bma6bgfc24ouc" path="res://scenes/makeuproom.tscn" id="7_gqmmt"]
 [ext_resource type="PackedScene" uid="uid://dwhffx64f3s1l" path="res://scenes/market.tscn" id="8_muem4"]
@@ -16,6 +20,7 @@
 [ext_resource type="AudioStream" uid="uid://dun4l0bxqn50o" path="res://assets/audio/magic-sparkle.wav" id="13_2wyq8"]
 [ext_resource type="AudioStream" uid="uid://c2kfvmpp06q51" path="res://assets/audio/pick.wav" id="14_vxglm"]
 [ext_resource type="AudioStream" uid="uid://c65d3aihr81kx" path="res://assets/audio/yay.wav" id="15_jkv2x"]
+[ext_resource type="Texture2D" uid="uid://bvch2aeik4e67" path="res://assets/extras/start-hover.png" id="20_yc10j"]
 
 [sub_resource type="Animation" id="Animation_kbped"]
 length = 0.5
@@ -150,6 +155,14 @@ _data = {
 &"open": SubResource("Animation_pxugv")
 }
 
+[sub_resource type="Gradient" id="Gradient_y6deb"]
+offsets = PackedFloat32Array(0, 0.072289154, 0.4939759, 1)
+colors = PackedColorArray(0.73, 0.4088, 0.6068734, 1, 0.4926996, 0.34357992, 0.5347688, 1, 0.79717195, 0.24802026, 0.50328135, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_og1vs"]
+gradient = SubResource("Gradient_y6deb")
+fill_from = Vector2(0.54347825, 0.6130435)
+
 [node name="main" type="Node2D" unique_id=706131661]
 script = ExtResource("1_a8y0u")
 
@@ -215,7 +228,14 @@ offset_top = -3.0
 offset_right = 6.0
 offset_bottom = 1.0
 
+[node name="market-thought" parent="market/marketbg/player" parent_id_path=PackedInt32Array(886838868, 913911811) index="0" unique_id=1338009743]
+offset_left = 292.57153
+offset_top = -240.56781
+offset_right = 564.5835
+offset_bottom = -56.211517
+
 [node name="curtains" type="CanvasLayer" parent="." unique_id=1604852973]
+visible = false
 
 [node name="leftcurtain" type="TextureRect" parent="curtains" unique_id=1466363408]
 offset_left = -600.0
@@ -255,6 +275,55 @@ stream = ExtResource("14_vxglm")
 [node name="yay" type="AudioStreamPlayer" parent="." unique_id=324416528]
 stream = ExtResource("15_jkv2x")
 
+[node name="start" type="Control" parent="." unique_id=1827343200]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="start" unique_id=475666043]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = SubResource("GradientTexture2D_og1vs")
+
+[node name="TextureRect2" type="TextureRect" parent="start" unique_id=350330338]
+layout_mode = 0
+offset_right = 891.0
+offset_bottom = 218.0
+texture = ExtResource("2_gqmmt")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="start/TextureRect2" unique_id=678171919]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 43.0
+offset_right = 1649.0
+offset_bottom = 404.0
+theme_override_fonts/font = ExtResource("3_yc10j")
+theme_override_font_sizes/font_size = 71
+text = "Help her get ready for the day!
+Click thoughts & items to
+continue/interact  
++  WASD to walk"
+
+[node name="TextureButton" type="TextureButton" parent="start" unique_id=777774144]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 380.0
+offset_right = 638.0
+offset_bottom = 583.0
+texture_normal = ExtResource("4_jscy8")
+texture_hover = ExtResource("20_yc10j")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="5Th" type="Sprite2D" parent="start" unique_id=641254833]
+position = Vector2(979.99994, 389)
+scale = Vector2(0.844, 0.83563536)
+texture = ExtResource("5_pm3ni")
+
 [connection signal="gui_input" from="intro/thought" to="." method="_on_texture_rect_gui_input"]
+[connection signal="pressed" from="start/TextureButton" to="." method="_on_texture_button_pressed"]
 
 [editable path="market"]

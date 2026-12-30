@@ -21,10 +21,10 @@ var notes = ["i need to go to the bazar(market) today..", "first i have to get r
 var expressions = [preload("res://assets/sprites/1st.png"), preload("res://assets/sprites/2nd.png"), preload("res://assets/sprites/3rd.png")]
 
 func _ready() -> void:
-	intro.visible = true
+	$start.visible = true
+	$intro.visible = false
 	cupboard_layer.visible = false
 	makeup_room.visible = false
-	market.visible = false
 
 	cupboard_layer.finished.connect(_on_cupboard_finished)
 	cupboard_layer.play_sound.connect(_on_play_sound)
@@ -81,3 +81,8 @@ func _on_play_sound(sound_name: String) -> void:
 		"pick": pick_sound.play()
 		"cupboard": cupboard_sound.play()
 		"yay": yay_sound.play()
+
+
+func _on_texture_button_pressed() -> void:
+	$start.visible = false
+	$intro.visible = true
